@@ -1,8 +1,9 @@
 from database import Base
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import CheckConstraint, String, Text, Integer, Numeric, ForeignKey, DateTime, func
 from datetime import datetime
 from decimal import Decimal
+from models import Category
 
 class Product(Base):
     
@@ -17,6 +18,9 @@ class Product(Base):
     category_id : Mapped[int] = mapped_column(Integer, ForeignKey('categories.id'))
     supplier_id : Mapped[int] = mapped_column(Integer, ForeignKey('suppliers.id'))
     created_at : Mapped[datetime] = mapped_column(DateTime,default = func.now())
+    product_category : Mapped["Category"] = relationship(back_populates="products")
+    supplier: Mapped["Supplier"] = relationship(back_populates="products_supplied")
+    product_movements : Mapped[list["Stock_movement"]] = relationship(back_populates="moved_product")
 
     __table_args__ = (CheckConstraint("length(trim(sku))>0"),
                     CheckConstraint("length(trim(name))>0"),
