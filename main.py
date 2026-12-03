@@ -1,11 +1,13 @@
 from database import engine, Base
 import models 
 from fastapi import FastAPI
-from routers import category_router
+from routers import category_router, supplier_router, product_router
 
 app = FastAPI(title = "Inventory Managment API")
 
 app.include_router(category_router)
+app.include_router(supplier_router)
+app.include_router(product_router)
 
 @app.get("/")
 def read_root():
