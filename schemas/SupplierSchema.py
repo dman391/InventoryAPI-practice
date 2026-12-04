@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field, EmailStr, ConfigDict
 
 class SupplierCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
