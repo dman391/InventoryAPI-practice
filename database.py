@@ -1,6 +1,6 @@
 import os
 from  dotenv import find_dotenv, load_dotenv
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker, Session
 from sqlalchemy import create_engine
 
 env_path = find_dotenv()
@@ -20,3 +20,7 @@ engine = create_engine(f"postgresql+psycopg2://{db_user}:{db_password}@{db_host}
 Base = declarative_base()
 
 SessionFactory = sessionmaker(bind=engine)
+
+def get_db():
+    with SessionFactory() as session:
+        yield session #not return so dont end the function and close the function
