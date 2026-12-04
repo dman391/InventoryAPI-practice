@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 from decimal import Decimal
 from datetime import datetime
 from CategorySchema import CategoryResponse
@@ -16,6 +16,13 @@ class ProductBase(BaseModel):
     reorder_level : int = Field(ge = 0.0, default= 5)
     category_id : int = Field(ge = 0)
     supplier_id : int = Field(ge = 0)
+
+    @field_validator("sku", mode="before")
+    @classmethod
+    def uppercase_sku(cls, value):
+        if isinstance(value, str):
+            return value.upper()
+        return value
 
 class ProductCreate(ProductBase):
     pass
